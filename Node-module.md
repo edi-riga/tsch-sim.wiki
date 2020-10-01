@@ -1,0 +1,1 @@
+The node module implements both MAC and PHY simulations of a single network device.
