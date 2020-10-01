@@ -1,0 +1,1 @@
+The network module keeps tracks of all nodes and links in the network, as well as evolves the network step-by-step. If mobility is enabled, it also interacts with mobility models to update positions of mobile nodes.
