@@ -1,6 +1,6 @@
 # TSCH-sim - a fast TSCH simulator
 
-TSCH-sim a TSCH simulator written in modern, modular JavaScript. It supports cross-platform execution using Node.js. Compared to existing alternatives such the OpenWSN 6TiSCH simulator and Cooja, TSCH-sim it has much better performance, allowing to support networks with many thousands of nodes. The simulator allows to use multiple radio propagation models, including models that have been theoretically or experimentally validated. It also includes support for mobile nodes.
+TSCH-Sim is a TSCH simulator written in modern, modular JavaScript. It supports cross-platform execution using Node.js. Compared with existing alternatives such the OpenWSN 6TiSCH simulator and Cooja, TSCH-Sim has a much better performance, allowing to simulate networks with many thousands of nodes in real time. The simulator allows to use multiple radio propagation models, including models that have been theoretically or experimentally validated. It also includes support for mobile nodes.
 
 ## Setting up TSCH-sim
 
