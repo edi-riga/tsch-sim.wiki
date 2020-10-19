@@ -74,8 +74,8 @@ Other scheduling parameters are defined by the respective schedulers. Follow the
 
 * `WEB_ENABLED` - whether access from the web interface is enabled. If so, a web server is created instead of running a simulation normally. Boolean, default: false.
 * `WEB_PORT` - the port number to use for web connections. Integer, default: 2020.
-* `WEB_MAX_LOGS` - the number of most recent log entries to serve to the web interface on a request. Non-negative integer, default: 100.
-* `WEB_MAX_CELLS` - the number of most recent cell statuses to serve to the web interface on a request. Non-negative integer, default: 100.
+* `WEB_MAX_LOGS` - the number of most recent log entries to serve to the web interface on a request. Non-negative integer, default: 1000.
+* `WEB_MAX_CELLS` - the number of most recent cell statuses to serve to the web interface on a request. Non-negative integer, default: 1000.
 
 ## Logging and output statistics
 
