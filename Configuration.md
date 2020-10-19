@@ -9,7 +9,6 @@ It is not necessary to fill in all configuration values in a configuration file.
 * `SIMULATION_DURATION_SEC` - The total duration of the simulation, seconds. Positive integer or floating point number, default: 600.
 * `SIMULATION_SEED` - Random seed. Integer, default: 0.
 * `SIMULATION_NUM_RUNS` -  Number of runs. Each subsequent run gets random seed incremented by one. Positive integer, default: 1.
-* `SIMULATION_START_JOINED` - Start with all nodes in a joined state? Boolean, default: `false`.
 * `SIMULATION_SCRIPT_FILE` - JavaScript file with user-defined code to be executed when the simulation is loaded and when specific ASN numbers are reached. Filename, default: `null`.
 
 * `EMULATE_COOJA` - Try to emulate the specific behavior of Cooja with the aim to achieve maximum reproducibility. Boolean, default: `false`.
@@ -26,6 +25,7 @@ Other scheduling parameters are defined by the respective schedulers. Follow the
 
 * `MAC_HOPPING_SEQUENCE` - The default hopping sequence of the TSCH network. Either a string (name or a predefined hopping sequence) or an array of channels, e.g. [15, 25, 20, 26]. Default: "TSCH_HOPPING_SEQUENCE_4_4".
 * `MAC_JOIN_HOPPING_SEQUENCE` - The hopping sequence used for joining (the channel scan process).  If `null`, the default hopping sequence is used instead. Same format as for `MAC_HOPPING_SEQUENCE`. Default: `null`.
+* `MAC_START_JOINED` - Start with all nodes in a joined state? Boolean, default: `false`.
 * `MAC_MAX_RETRIES` - The maximum number of packet re-transmissions. Non-negative integer, default: 7.
 * `MAC_QUEUE_SIZE` - The maximum number of outgoing packets towards each neighbor. Positive integer, default: 16.
 * `MAC_MAX_SUBSLOTS` - The maximum number of active subslots in a single TSCH slot (1 in standard TSCH). Non-negative integer, default: 1.
