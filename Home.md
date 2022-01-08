@@ -26,6 +26,10 @@ TSCH-Sim is a TSCH simulator written in modern, modular JavaScript. It supports 
 
 ## Link Types
 
+The different link types allow the user of the simulator to use different radio propagation models. 
+A radio propagation model, such as the Unit Disk Graph model, is going to automatically add links between nodes that it thinks should be connected. This connectivity graph can be extended by the user, by manually adding links that use the "Fixed" (i.e. user-configured) parameters. A very simple simulation might only use the "Fixed" links.
+
+
 * [Unit Disk Graph](UDGM)
 * [Logistic loss](Logistic-loss)
 * [Pister hack](Pister-hack)
