@@ -61,7 +61,7 @@ A radio propagation model, such as the Unit Disk Graph model, is going to automa
 
 ## Energy consumption
 
-* [Energy consumption](Energy consumption)
+* [Energy consumption](Energy-consumption)
 
 ## Mobility
 
