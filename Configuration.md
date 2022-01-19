@@ -65,7 +65,7 @@ Other scheduling parameters are defined by the respective schedulers. Follow the
 ## Application parameters
 
 * `APP_PACKET_SIZE` - Size of application packets, excluding IP and MAC headers. Positive number, default: 100.
-* `APP_PACKET_PERIOD_SEC` - Data packets are generated once per this period. Positive number, default: 60.
+* `APP_PACKET_PERIOD_SEC` - Data packets are generated once per this period. If set to 0, packet generation is disabled. Nonnegative number, default: 60.
 * `APP_WARMUP_PERIOD_SEC` - Data packets are not generated before this warm-up period has ended after the start of the simulation. Non-negative number, default: 100.
 * `APP_COOLDOWN_PERIOD_SEC` - Data packets are not generated after this cool-down period has started before the end of the simulation. Non-negative number, default: 0.
 * `APP_PACKETS_GENERATE_ALWAYS` - If set to true, data packets are generated even if the node is not connected to a network. Boolean, default: `false`.
