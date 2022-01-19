@@ -33,6 +33,7 @@ Normally, the `orchestra_rule_eb_per_time_source` rule, one of the unicast rules
 * `ORCHESTRA_EBSF_PERIOD` - Slotframe size for `orchestra_rule_eb_per_time_source` rule. Positive integer, default: 397.
 * `ORCHESTRA_COMMON_SHARED_PERIOD` - Slotframe size for `orchestra_rule_default_common` rule. Positive integer, default: 31.
 * `ORCHESTRA_UNICAST_PERIOD` - Slotframe size for the unicast rules. Positive integer, default: 17.
+* `ORCHESTRA_UNICAST_ACTIVE_PERIOD` - If the value of  this setting is set lower than the size of the unicast slotframe (`ORCHESTRA_UNICAST_PERIOD`), then all active slots are grouped in the specific part of the slotframe. Positive integer, default: same as `ORCHESTRA_UNICAST_PERIOD`.
 * `ORCHESTRA_UNICAST_SENDER_BASED` - Determines whether to use the `orchestra_rule_unicast_per_neighbor_rpl_storing` rule in sender or receiver based mode. Boolean, default: `false`.
 * `ORCHESTRA_LINKADDR_HASH` - The hash function used to assign timeslot to a given node, based on its link-layer address. For rules with multiple channel offsets, it is also used to select the channel offset. Default: use the last byte of the node's address.
 * `ORCHESTRA_LINKADDR_HASH2` - The hash function used to assign timeslot to a pair of nodes, based on their link-layer addresses. Default: use a simple function of the the last bytes  of the nodes' addresses.
