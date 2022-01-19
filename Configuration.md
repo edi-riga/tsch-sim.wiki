@@ -10,10 +10,11 @@ It is not necessary to fill in all configuration values in a configuration file.
 * `SIMULATION_SEED` - Random seed. Integer, default: 0.
 * `SIMULATION_NUM_RUNS` -  Number of runs. Each subsequent run gets random seed incremented by one. Positive integer, default: 1.
 * `SIMULATION_SCRIPT_FILE` - JavaScript file with user-defined code to be executed when the simulation is loaded and when specific ASN numbers are reached. Filename, default: `null`.
+* `SIMULATION_WITH_PACKET_COLLISIONS` - Simulate packet collisions? If disabled, all colliding packets can be received. Boolean, default: `true`.
 
 * `EMULATE_COOJA` - Try to emulate the specific behavior of Cooja with the aim to achieve maximum reproducibility. Boolean, default: `false`.
 * `EMULATE_6TISCHSIM` - Try to emulate the specific behavior of the 6tisch simulator of the OpenWSN. Boolean, default: `false`.
-* `EMULATE_CONTIKI` - Try to emulate the specific behavior of the Contiki/Contiki-NG RPL and TSCH implementations. Boolean, default: false.
+* `EMULATE_CONTIKI` - Try to emulate the specific behavior of the Contiki/Contiki-NG RPL and TSCH implementations. Boolean, default: `false`.
 
 ## Scheduling parameters
 
@@ -34,24 +35,39 @@ Other scheduling parameters are defined by the respective schedulers. Follow the
 * `MAC_CHANNEL_SCAN_DURATION_SEC` - How long to scan each channel in the scanning phase. Positive number, default: 1.
 * `MAC_MIN_BE` - The minimum value of the CSMA backoff exponent. Non-negative integer, default: 1.
 * `MAC_MAX_BE` - The minimum value of the CSMA backoff exponent. Non-negative integer that is equal or greater than `MAC_MIN_BE`. Default: 5.
-* `MAC_KEEPALIVE_TIMEOUT_S`- The maximum time before sending a unicast keep-alive message to the time source. Set to 0 to disable. Nonnegative number, default: 60.
-* `MAC_DESYNC_THRESHOLD_S` - The maximum time without synchronization before leaving the PAN. Normally, should be larger than twice the value of `MAC_KEEPALIVE_TIMEOUT_S`. Set to 0 to disable. Nonnegative number, default: 120.
+* `MAC_KEEPALIVE_TIMEOUT_SEC`- The maximum time before sending a unicast keep-alive message to the time source. Set to 0 to disable. Nonnegative number, default: 60.
+* `MAC_DESYNC_THRESHOLD_SEC` - The maximum time without synchronization before leaving the PAN. Normally, should be larger than twice the value of `MAC_KEEPALIVE_TIMEOUT_SEC`. Set to 0 to disable. Nonnegative number, default: 120.
 * `MAC_EB_PERIOD_S` - Initial period between two consecutive EBs. Positive number, default: 16.
 * `MAC_MAX_EB_PERIOD_S` - The maximum period between two consecutive EBs. Positive number, default: 16.
 * `MAC_EB_PACKET_SIZE` - The size of EB packets in bytes, including MAC header. Positive number, default: 35.
 * `MAC_MAX_PACKET_SIZE` - Max MAC packet size, excluding header. 105=127-2-20 is typical: 127 is the limit for IEEE 802.15.4 radios, 2 used by the frame check sequence (FCS), 20 bytes by MAC header. Positive integer, default: 105.
 * `MAC_HEADER_SIZE` - The assumed MAC header size. 20 bytes is a sensible dummy value; to get a standard-compliant operation would need to implement the whole IEEE 802.15.4 packet framing logic. Not relevant for EB packets - header overhead is already a part of the MAC_EB_PACKET_SIZE parameter. Positive integer, default: 20.
-* `IP_FRAGMENTATION_ENABLED` - Enable fragmentation? If not enabled, packets larger than max MAC packet size are simply dropped. Boolean, default: true.
-* `IP_REASSEMBLY_TIMEOUT_SEC` - IP packet reassembly maximal time. Seconds, default: 8.0.
+
+***
+
+* `ROUTING_MAX_ROUTES` - The maximum number of routes. A value of zero or less than zero is treated as a unlimited. If `EMULATE_CONTIKI` is set, 16 is used as the default. Otherwise, not limited by default.
 * `ROUTING_ALGORITHM` -  Routing algorithm. Available options: "RPL", "LeafAndForwarderRouting", "NullRouting". Default: "RPL".
 * `ROUTING_IS_LEAF` - Is this node a leaf in the routing tree, i.e. one that does not forward packets? Booelean, default: false.
+
+***
+
+* `NET_MAX_NEIGHBORS` - The maximum number of neighbors. Relevant to all layers of the network (MAC, IP, and routing). A value of zero or less than zero is treated as a unlimited. If EMULATE_CONTIKI is set, 8 is used as the default. Otherwise, not limited by default.
+
+***
+
+* `IP_FRAGMENTATION_ENABLED` - Enable fragmentation? If not enabled, packets larger than max MAC packet size are simply dropped. Boolean, default: true.
+* `IP_REASSEMBLY_TIMEOUT_SEC` - IP packet reassembly maximal time. Seconds, default: 8.0.***
+
+***
+
 * `PHY_CO_CHANNEL_REJECTION_DB` - Co-channel rejection threshold. This is required to implement the radio capture effect in the simulator. The co-channel rejection threshold depends on the chip and technology; some typical values are: 802.15.4 radios: -3 dB, BLE radios: -8 dB, FLRC radios: -10 dB. A number, default: -3.
 
 ## Application parameters
 
 * `APP_PACKET_SIZE` - Size of application packets, excluding IP and MAC headers. Positive number, default: 100.
 * `APP_PACKET_PERIOD_SEC` - Data packets are generated once per this period. Positive number, default: 60.
-* `APP_WARMUP_PERIOD_SEC` - Data packets are not generated before this warm-up period has expired since the start of the simulation. Positive number, default: 100.
+* `APP_WARMUP_PERIOD_SEC` - Data packets are not generated before this warm-up period has ended after the start of the simulation. Non-negative number, default: 100.
+* `APP_COOLDOWN_PERIOD_SEC` - Data packets are not generated after this cool-down period has started before the end of the simulation. Non-negative number, default: 0.
 * `APP_PACKETS_GENERATE_ALWAYS` - If set to true, data packets are generated even if the node is not connected to a network. Boolean, default: `false`.
 
 ## Network autogeneration
