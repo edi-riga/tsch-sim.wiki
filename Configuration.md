@@ -37,8 +37,8 @@ Other scheduling parameters are defined by the respective schedulers. Follow the
 * `MAC_MAX_BE` - The minimum value of the CSMA backoff exponent. Non-negative integer that is equal or greater than `MAC_MIN_BE`. Default: 5.
 * `MAC_KEEPALIVE_TIMEOUT_SEC`- The maximum time before sending a unicast keep-alive message to the time source. Set to 0 to disable. Nonnegative number, default: 60.
 * `MAC_DESYNC_THRESHOLD_SEC` - The maximum time without synchronization before leaving the PAN. Normally, should be larger than twice the value of `MAC_KEEPALIVE_TIMEOUT_SEC`. Set to 0 to disable. Nonnegative number, default: 120.
-* `MAC_EB_PERIOD_S` - Initial period between two consecutive EBs. Positive number, default: 16.
-* `MAC_MAX_EB_PERIOD_S` - The maximum period between two consecutive EBs. Positive number, default: 16.
+* `MAC_EB_PERIOD_SEC` - Initial period between two consecutive EBs. Positive number, default: 16.
+* `MAC_MAX_EB_PERIOD_SEC` - The maximum period between two consecutive EBs. Positive number, default: 16.
 * `MAC_EB_PACKET_SIZE` - The size of EB packets in bytes, including MAC header. Positive number, default: 35.
 * `MAC_MAX_PACKET_SIZE` - Max MAC packet size, excluding header. 105=127-2-20 is typical: 127 is the limit for IEEE 802.15.4 radios, 2 used by the frame check sequence (FCS), 20 bytes by MAC header. Positive integer, default: 105.
 * `MAC_HEADER_SIZE` - The assumed MAC header size. 20 bytes is a sensible dummy value; to get a standard-compliant operation would need to implement the whole IEEE 802.15.4 packet framing logic. Not relevant for EB packets - header overhead is already a part of the MAC_EB_PACKET_SIZE parameter. Positive integer, default: 20.
