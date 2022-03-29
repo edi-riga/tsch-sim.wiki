@@ -14,8 +14,8 @@ Each node in TSCH-sim must have a unique ID. The ID is used to route packets, se
 A few specific IDs are predefined:
 * ID 1 is the ID of the TSCH coordinator node (each TSCH network has a single coordinator node);
 * ID 0 is reserved and should not be used;
-* ID -1 is used for broadcast;
-* ID -2 is used as the Enhanced Beacon packet destination address.
+* ID —1 is used for broadcast;
+* ID —2 is used as the Enhanced Beacon packet destination address.
 
 ### Links
 
